@@ -1,0 +1,482 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ============================================================
+   NEXUS ADMIN — Futuristic SaaS theme tokens
+   Re-mapping Tailwind's built-in palette so every existing
+   utility class (bg-blue-600, border-slate-800, etc.) across
+   the app automatically picks up the new identity, with zero
+   changes to component logic.
+   ============================================================ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary accent — electric indigo/violet (was "blue") */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+
+  /* Neutrals — cool graphite / deep space navy (was "slate") */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e5e7eb;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #111827;
+  --color-slate-950: #0f172a;
+
+  /* Secondary accent used for glows / gradients */
+  --color-cyan-400: #38e8e0;
+  --color-cyan-500: #1fd0d6;
+
+  --shadow-glow-sm: 0 0 0 1px rgba(99, 57, 232, 0.15), 0 4px 14px -2px rgba(99, 57, 232, 0.25);
+  --shadow-glow-md: 0 10px 30px -8px rgba(99, 57, 232, 0.45), 0 0 0 1px rgba(99, 57, 232, 0.12);
+  --shadow-glow-lg: 0 20px 45px -12px rgba(99, 57, 232, 0.5), 0 0 30px -8px rgba(31, 208, 214, 0.25);
+}
+
+/* ============================================================
+   Base layer polish — applies globally, no markup changes needed
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: rgba(99, 57, 232, 0.35);
+    color: inherit;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7358f5, #532cc7);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #7358f5 transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7358f5;
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   Custom utilities (Tailwind v4 @utility API)
+   ============================================================ */
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility glow-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  backdrop-filter: blur(20px);
+}
+
+@utility shadow-glow-sm {
+  box-shadow: var(--shadow-glow-sm);
+}
+@utility shadow-glow-md {
+  box-shadow: var(--shadow-glow-md);
+}
+@utility shadow-glow-lg {
+  box-shadow: var(--shadow-glow-lg);
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, #7358f5, #38e8e0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Ambient animated background blobs, sit behind app content */
+@utility ambient-glow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@utility card-3d {
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@utility btn-press {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease, filter 150ms ease;
+}
+
+/* Plain CSS rules for the hover/active states of the utilities above —
+   @utility only defines the base class, so interaction states are
+   attached here with ordinary selectors. */
+.card-3d:hover {
+  transform: translateY(-4px) scale(1.008);
+}
+.btn-press:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.btn-press:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Enter animations for the app's existing (previously inert)
+   animate-in / fade-in / zoom-in-95 utility classes */
+@keyframes nexus-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes nexus-zoom-in {
+  from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@utility animate-in {
+  animation-fill-mode: both;
+}
+@utility fade-in {
+  animation: nexus-fade-in 200ms ease-out;
+}
+@utility zoom-in-95 {
+  animation: nexus-zoom-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes nexus-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.05); }
+}
+@utility animate-float {
+  animation: nexus-float 12s ease-in-out infinite;
+}
+@utility animate-float-slow {
+  animation: nexus-float 18s ease-in-out infinite reverse;
+}
+
+
+
+/* ============================================================
+   AVENUE COMMERCE — Premium White Admin Design System
+   Visual layer only: existing React behavior and API flows stay intact.
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --ui-primary: #2563eb;
+  --ui-primary-hover: #1d4ed8;
+  --ui-primary-soft: #eff6ff;
+  --ui-ink: #111827;
+  --ui-muted: #64748b;
+  --ui-line: #e5e7eb;
+  --ui-canvas: #f8fafc;
+  --ui-white: #ffffff;
+  --ui-radius: 16px;
+  --ui-shadow: 0 2px 8px rgba(15, 23, 42, .035), 0 12px 32px rgba(15, 23, 42, .035);
+}
+html, body, #root { min-height: 100%; background: #fff; }
+body {
+  margin: 0; color: var(--ui-ink); background: #fff !important;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1,h2,h3,h4 { color: var(--ui-ink); letter-spacing: -.035em; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #dbeafe; color: #1e3a8a; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; border: 2px solid #fff; }
+* { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+:focus-visible { outline: 3px solid rgba(37,99,235,.22); outline-offset: 2px; }
+
+/* App shell */
+#root > .min-h-screen {
+  background: #f8fafc !important; color: #111827 !important;
+  isolation: isolate;
+}
+.ambient-glow { display: none !important; }
+#main-content-viewport {
+  background: #f8fafc !important;
+  min-width: 0; padding-top: 76px !important;
+}
+#main-content-viewport > div {
+  width: 100%; max-width: 1680px; padding: 30px 34px 48px;
+}
+#main-content-viewport h1 { font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 750; line-height: 1.2; }
+#main-content-viewport h2 { font-size: 1rem; font-weight: 700; }
+#main-content-viewport h3 { font-weight: 650; }
+
+/* Sidebar — white navigation rail */
+#app-sidebar {
+  width: 264px !important; background: #fff !important; color: #475569 !important;
+  border-right: 1px solid #e5e7eb !important; box-shadow: 5px 0 24px rgba(15,23,42,.025) !important;
+}
+#app-sidebar > div:first-child {
+  height: 76px !important; padding: 0 20px !important; border-bottom: 1px solid #f1f5f9 !important;
+}
+#app-sidebar .rounded-xl.bg-gradient-to-br {
+  background: #2563eb !important; border: 0 !important; box-shadow: 0 7px 16px rgba(37,99,235,.2) !important;
+}
+#app-sidebar span.text-white { color: #111827 !important; }
+#app-sidebar .text-slate-400, #app-sidebar .text-slate-500 { color: #94a3b8 !important; }
+#app-sidebar .text-slate-300 { color: #64748b !important; }
+#app-sidebar .border-slate-800\/80 { border-color: #f1f5f9 !important; }
+#app-sidebar button[id^="nav-"] {
+  min-height: 46px; margin: 3px 0; padding: 0 13px !important;
+  border-radius: 11px !important; color: #64748b !important; font-size: 13px;
+  font-weight: 550; transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+#app-sidebar button[id^="nav-"]:hover {
+  background: #f8fafc !important; color: #1d4ed8 !important; transform: translateX(2px);
+}
+#app-sidebar button[id^="nav-"][class*="from-indigo"] {
+  color: #1d4ed8 !important; background: #eff6ff !important;
+  box-shadow: inset 3px 0 #2563eb !important; font-weight: 700;
+}
+#app-sidebar button[id^="nav-"][class*="from-indigo"] svg { color: #2563eb !important; }
+#app-sidebar button[id^="nav-"] svg { width: 18px; height: 18px; }
+#app-sidebar .bg-gradient-to-br.from-slate-800\/70,
+#app-sidebar .bg-gradient-to-br.from-slate-800\/70.to-slate-800\/30 {
+  background: #f8fafc !important; border: 1px solid #e5e7eb !important;
+}
+#app-sidebar .text-slate-200 { color: #334155 !important; }
+#app-sidebar .text-cyan-400 { color: #2563eb !important; }
+#app-sidebar .text-slate-400 { color: #64748b !important; }
+#app-sidebar .bg-slate-800 { background: #f1f5f9 !important; }
+#app-sidebar button#sidebar-toggle-btn { color: #64748b !important; }
+#app-sidebar button#sidebar-toggle-btn:hover { background: #eff6ff !important; color: #2563eb !important; }
+
+/* Header */
+#app-header {
+  height: 76px !important; left: 264px !important; right: 0 !important;
+  background: rgba(255,255,255,.94) !important; backdrop-filter: blur(18px);
+  border-bottom: 1px solid #e5e7eb !important; box-shadow: 0 2px 12px rgba(15,23,42,.025) !important;
+}
+#app-header > div { padding: 0 32px !important; }
+#app-header input {
+  min-height: 42px; max-width: 520px; border-radius: 11px !important;
+  background: #f8fafc !important; border: 1px solid #e5e7eb !important;
+  color: #111827 !important; font-size: 13px;
+}
+#app-header input:focus { background: #fff !important; border-color: #93c5fd !important; box-shadow: 0 0 0 4px rgba(37,99,235,.09) !important; }
+#app-header button { transition: all .18s ease; }
+#app-header button:hover { color: #2563eb !important; }
+#app-header #quick-add-product-btn {
+  background: #2563eb !important; border-radius: 10px !important; box-shadow: 0 5px 12px rgba(37,99,235,.16) !important;
+  padding: 10px 14px !important; font-size: 12px;
+}
+#app-header #quick-add-product-btn:hover { background: #1d4ed8 !important; color: #fff !important; transform: translateY(-1px); }
+#app-header #quick-export-btn { background: #fff !important; border: 1px solid #e5e7eb !important; border-radius: 10px !important; }
+#app-header #user-profile-menu-btn { border-radius: 12px !important; }
+#app-header #user-profile-menu-btn:hover { background: #f8fafc !important; }
+#app-header #theme-toggle-btn { display: none !important; }
+
+/* Consistent surfaces, cards and page sections */
+#main-content-viewport [class*="rounded-2xl"][class*="bg-white"],
+#main-content-viewport [class*="rounded-xl"][class*="bg-white"],
+#main-content-viewport .bg-white {
+  background-color: #fff !important;
+}
+#main-content-viewport [class*="rounded-2xl"],
+#main-content-viewport [class*="rounded-xl"] {
+  border-radius: 15px;
+}
+#main-content-viewport [class*="shadow-lg"],
+#main-content-viewport [class*="shadow-xl"],
+#main-content-viewport [class*="shadow-2xl"] {
+  box-shadow: var(--ui-shadow) !important;
+}
+#main-content-viewport [class*="border-slate-200"],
+#main-content-viewport [class*="border-slate-100"] { border-color: #e5e7eb !important; }
+#main-content-viewport [class*="backdrop-blur"] { backdrop-filter: none !important; }
+#main-content-viewport .bg-slate-50 { background-color: #f8fafc !important; }
+#main-content-viewport .bg-slate-100 { background-color: #f1f5f9 !important; }
+
+/* Primary and secondary actions */
+#main-content-viewport button[class*="bg-blue-600"],
+#main-content-viewport button[class*="bg-indigo-"],
+#main-content-viewport button[class*="from-indigo-"],
+#main-content-viewport button[class*="bg-gradient-to-r"] {
+  background: #2563eb !important; color: #fff !important; border-color: #2563eb !important;
+  border-radius: 10px !important; box-shadow: 0 4px 10px rgba(37,99,235,.12) !important;
+}
+#main-content-viewport button[class*="bg-blue-600"]:hover,
+#main-content-viewport button[class*="bg-indigo-"]:hover,
+#main-content-viewport button[class*="from-indigo-"]:hover {
+  background: #1d4ed8 !important; transform: translateY(-1px);
+}
+#main-content-viewport button[class*="border"]:not([class*="bg-blue-"]):not([class*="bg-indigo-"]) {
+  border-radius: 10px;
+}
+#main-content-viewport a, #main-content-viewport button[class*="text-blue-"] { color: #2563eb; }
+
+/* Inputs, selects, checkboxes and form controls */
+#main-content-viewport input:not([type="checkbox"]):not([type="radio"]),
+#main-content-viewport select,
+#main-content-viewport textarea {
+  min-height: 40px; border-radius: 10px !important; border: 1px solid #e2e8f0 !important;
+  background: #fff !important; color: #111827 !important; box-shadow: none !important;
+  font-size: 13px; transition: border-color .18s ease, box-shadow .18s ease;
+}
+#main-content-viewport input:focus,
+#main-content-viewport select:focus,
+#main-content-viewport textarea:focus {
+  border-color: #93c5fd !important; outline: none;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.09) !important;
+}
+#main-content-viewport input::placeholder,
+#main-content-viewport textarea::placeholder { color: #94a3b8 !important; }
+#main-content-viewport input[type="checkbox"],
+#main-content-viewport input[type="radio"] { accent-color: #2563eb; }
+
+/* Tables and data grids */
+#main-content-viewport table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+#main-content-viewport thead th {
+  padding: 13px 14px !important; background: #f8fafc !important; color: #64748b !important;
+  border-top: 1px solid #eef2f7; border-bottom: 1px solid #e5e7eb;
+  font-size: 10px !important; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  white-space: nowrap;
+}
+#main-content-viewport thead th:first-child { border-top-left-radius: 9px; }
+#main-content-viewport thead th:last-child { border-top-right-radius: 9px; }
+#main-content-viewport tbody td { padding: 13px 14px !important; border-bottom: 1px solid #f1f5f9; color: #475569; }
+#main-content-viewport tbody tr { transition: background .16s ease; }
+#main-content-viewport tbody tr:hover { background: #f8fbff !important; }
+#main-content-viewport tbody tr:last-child td { border-bottom: 0; }
+
+/* Badges, chips and small labels */
+#main-content-viewport [class*="rounded-full"][class*="bg-"] { font-weight: 650; }
+#main-content-viewport .bg-blue-100, #main-content-viewport .bg-indigo-100 { background: #eff6ff !important; }
+#main-content-viewport .text-blue-700, #main-content-viewport .text-indigo-700 { color: #1d4ed8 !important; }
+
+/* Dialogs, dropdowns and overlays */
+#main-content-viewport [role="dialog"],
+#app-header [id$="-dropdown"] {
+  border: 1px solid #e5e7eb !important; border-radius: 16px !important;
+  box-shadow: 0 24px 70px rgba(15,23,42,.16) !important; background: #fff !important;
+}
+#app-header #user-profile-dropdown { background: #fff !important; border-color: #e5e7eb !important; }
+#app-header #user-profile-dropdown p { color: #111827 !important; }
+
+/* Login experience */
+#root > div.min-h-screen:not(:has(#app-sidebar)) {
+  background: #f8fafc !important; color: #111827 !important;
+}
+#root > div.min-h-screen:not(:has(#app-sidebar)) [class*="bg-gradient-to-"] {
+  background: #fff !important;
+}
+#root > div.min-h-screen:not(:has(#app-sidebar)) [class*="rounded-2xl"] {
+  border: 1px solid #e5e7eb; border-radius: 20px; box-shadow: 0 18px 55px rgba(15,23,42,.08);
+}
+
+/* Ensure the white theme stays white even if a legacy dark class is toggled. */
+html.dark, html.dark body, html.dark #root, html.dark #root > div,
+html.dark #main-content-viewport { color-scheme: light !important; background: #f8fafc !important; color: #111827 !important; }
+html.dark #app-sidebar, html.dark #app-header,
+html.dark #main-content-viewport [class*="bg-slate-900"],
+html.dark #main-content-viewport [class*="bg-slate-950"],
+html.dark #main-content-viewport [class*="bg-gray-900"],
+html.dark #main-content-viewport [class*="bg-black"] {
+  background: #fff !important; color: #111827 !important;
+}
+html.dark #main-content-viewport [class*="text-white"],
+html.dark #app-sidebar [class*="text-white"] { color: #111827 !important; }
+html.dark #main-content-viewport [class*="border-slate-800"],
+html.dark #app-sidebar [class*="border-slate-800"] { border-color: #e5e7eb !important; }
+html.dark #main-content-viewport [class*="text-slate-100"],
+html.dark #main-content-viewport [class*="text-slate-200"],
+html.dark #main-content-viewport [class*="text-slate-300"] { color: #475569 !important; }
+
+/* Responsive navigation and content */
+@media (max-width: 1023px) {
+  #app-header { left: 0 !important; }
+  #main-content-viewport { padding-top: 76px !important; }
+}
+@media (max-width: 767px) {
+  #app-header { height: 64px !important; }
+  #app-header > div { padding: 0 14px !important; gap: 8px; }
+  #app-header input { min-height: 38px; font-size: 11px; }
+  #app-header #quick-add-product-btn { display: none !important; }
+  #main-content-viewport { padding-top: 64px !important; }
+  #main-content-viewport > div { padding: 20px 14px 32px !important; }
+  #main-content-viewport [class*="grid-cols-4"] { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #main-content-viewport [class*="grid-cols-3"] { grid-template-columns: repeat(1,minmax(0,1fr)); }
+  #main-content-viewport table { min-width: 650px; }
+  #main-content-viewport [class*="overflow-x-auto"] { max-width: 100%; }
+}
+@media (max-width: 420px) {
+  #main-content-viewport [class*="grid-cols-2"] { grid-template-columns: minmax(0,1fr); }
+  #main-content-viewport h1 { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Preserve the existing collapsible navigation state. */
+#app-sidebar.w-20 { width: 80px !important; }
+#app-header.left-20 { left: 80px !important; }
+#main-content-viewport[class*="lg:pl-20"] { padding-left: 80px !important; }
+@media (max-width: 1023px) {
+  #app-header.left-20 { left: 0 !important; }
+  #main-content-viewport[class*="lg:pl-20"] { padding-left: 0 !important; }
+}
+#app-header[class*="lg:left-20"] { left: 80px !important; }
+@media (max-width: 1023px) { #app-header[class*="lg:left-20"] { left: 0 !important; } }
+
+/* White, polished administrator sign-in screen. */
+#root > div.min-h-screen:not(:has(#app-sidebar)) form {
+  max-width: 440px; border: 1px solid #e5e7eb !important; border-radius: 22px !important;
+  background: #fff !important; padding: 38px !important;
+  box-shadow: 0 24px 70px rgba(15,23,42,.08) !important;
+}
+#root > div.min-h-screen:not(:has(#app-sidebar)) form h1 { color: #111827 !important; }
+#root > div.min-h-screen:not(:has(#app-sidebar)) form p,
+#root > div.min-h-screen:not(:has(#app-sidebar)) form label { color: #64748b !important; }
+#root > div.min-h-screen:not(:has(#app-sidebar)) form input {
+  min-height: 46px; margin-top: 8px; background: #fff !important; color: #111827 !important;
+  border: 1px solid #e2e8f0 !important; border-radius: 11px !important; padding: 11px 14px;
+}
+#root > div.min-h-screen:not(:has(#app-sidebar)) form input:focus {
+  border-color: #93c5fd !important; box-shadow: 0 0 0 4px rgba(37,99,235,.09) !important;
+}
+#root > div.min-h-screen:not(:has(#app-sidebar)) form button {
+  min-height: 46px; border-radius: 11px !important; background: #2563eb !important; color: #fff !important;
+}
+@media (max-width: 480px) {
+  #root > div.min-h-screen:not(:has(#app-sidebar)) form { padding: 26px 22px !important; }
+}
